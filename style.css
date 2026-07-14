@@ -1,0 +1,464 @@
+/* MessPlanner Landing Page Styles */
+
+:root {
+    --primary: #FF6B35;
+    --primary-dark: #E85A2A;
+    --secondary: #004E89;
+    --accent: #FFD23F;
+    --bg-light: #FFFEF7;
+    --bg-white: #FFFFFF;
+    --text-dark: #1A1A1A;
+    --text-gray: #5A5A5A;
+    --border-color: #E8E8E8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    background: var(--bg-light);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Navigation */
+.LandingPage .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: var(--bg-white);
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.LandingPage .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.LandingPage .logo {
+    width: 50px;
+    height: 50px;
+    background: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.LandingPage .logo-text {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+}
+
+.LandingPage .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.LandingPage .nav-links a {
+    text-decoration: none;
+    color: var(--text-gray);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.LandingPage .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.LandingPage .nav-links a:hover {
+    color: var(--primary);
+}
+
+.LandingPage .nav-links a:hover::after {
+    width: 100%;
+}
+
+.LandingPage .cta-button {
+    background: var(--primary);
+    color: white;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.LandingPage .cta-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+}
+
+/* Hero Section */
+.LandingPage .hero {
+    margin-top: 90px;
+    padding: 5rem 5% 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 85vh;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 78, 137, 0.08) 0%, transparent 50%);
+}
+
+.LandingPage .hero-content {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.LandingPage .hero-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    letter-spacing: -2px;
+}
+
+.LandingPage .hero-title .highlight {
+    color: var(--primary);
+    position: relative;
+    display: inline-block;
+}
+
+.LandingPage .hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-gray);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+    max-width: 550px;
+}
+
+.LandingPage .hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.LandingPage .btn-primary {
+    background: var(--primary);
+    color: white;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 25px rgba(255, 107, 53, 0.35);
+    display: inline-block;
+}
+
+.LandingPage .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 107, 53, 0.45);
+}
+
+.LandingPage .btn-secondary {
+    background: var(--bg-white);
+    color: var(--text-dark);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
+}
+
+.LandingPage .btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.LandingPage .hero-visual {
+    position: relative;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.LandingPage .visual-card {
+    background: var(--bg-white);
+    border-radius: 24px;
+    padding: 4rem 3rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.LandingPage .visual-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.LandingPage .visual-card h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.LandingPage .visual-card p {
+    color: var(--text-gray);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* Features Section */
+.LandingPage .features {
+    padding: 6rem 5%;
+    background: var(--bg-white);
+}
+
+.LandingPage .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.LandingPage .section-tag {
+    display: inline-block;
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--primary);
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.LandingPage .section-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 3rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+.LandingPage .section-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.LandingPage .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.LandingPage .feature-card {
+    background: var(--bg-light);
+    padding: 2.5rem;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.LandingPage .feature-card:nth-child(1) { animation-delay: 0.1s; }
+.LandingPage .feature-card:nth-child(2) { animation-delay: 0.2s; }
+.LandingPage .feature-card:nth-child(3) { animation-delay: 0.3s; }
+.LandingPage .feature-card:nth-child(4) { animation-delay: 0.4s; }
+.LandingPage .feature-card:nth-child(5) { animation-delay: 0.5s; }
+
+.LandingPage .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.LandingPage .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.LandingPage .feature-card:hover::before {
+    opacity: 0.03;
+}
+
+.LandingPage .feature-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25);
+    position: relative;
+}
+
+.LandingPage .feature-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    position: relative;
+}
+
+.LandingPage .feature-description {
+    color: var(--text-gray);
+    line-height: 1.7;
+    position: relative;
+}
+
+/* CTA Section */
+.LandingPage .cta-section {
+    padding: 6rem 5%;
+    text-align: center;
+    background: var(--bg-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.LandingPage .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle, rgba(255, 107, 53, 0.05) 1px, transparent 1px),
+        radial-gradient(circle, rgba(0, 78, 137, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-position: 0 0, 25px 25px;
+    animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.LandingPage .cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.LandingPage .cta-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+    letter-spacing: -1px;
+}
+
+.LandingPage .cta-description {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    margin-bottom: 2.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .LandingPage .hero {
+        grid-template-columns: 1fr;
+        padding: 4rem 5% 2rem;
+    }
+
+    .LandingPage .hero-title {
+        font-size: 3rem;
+    }
+
+    .LandingPage .hero-visual {
+        margin-top: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .LandingPage .nav-links {
+        display: none;
+    }
+
+    .LandingPage .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .LandingPage .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .LandingPage .section-title {
+        font-size: 2.2rem;
+    }
+
+    .LandingPage .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .LandingPage .cta-title {
+        font-size: 2.2rem;
+    }
+}

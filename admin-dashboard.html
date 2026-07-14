@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MessPlanner</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <img src="logo.png" alt="MessPlanner Logo" class="header-logo">
+                <div class="header-text">
+                    <h1>Student Mess Planner</h1>
+                    <p>Plan your meals, manage your mess</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- User Info Card -->
+            <div class="card user-info-card">
+                <h2>Admin Dashboard</h2>
+                <div class="info-row">
+                    <span class="info-label">User ID</span>
+                    <span class="info-value" id="userId">Loading...</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Date</span>
+                    <span class="info-value" id="currentDate">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Total Students Card -->
+            <div class="card students-card">
+                <h3>Total Students</h3>
+                <div class="students-grid">
+                    <div class="student-count-box">
+                        <h4>Breakfast</h4>
+                        <div class="big-number" id="breakfastCount">0</div>
+                    </div>
+                    <div class="student-count-box">
+                        <h4>Lunch</h4>
+                        <div class="big-number" id="lunchCount">0</div>
+                    </div>
+                    <div class="student-count-box">
+                        <h4>Dinner</h4>
+                        <div class="big-number" id="dinnerCount">0</div>
+                    </div>
+                </div>
+                <p class="last-updated">Last Updated at <span id="lastUpdated">--:--</span></p>
+                <button class="refresh-btn" onclick="refreshData()">Refresh Data</button>
+            </div>
+
+            <!-- Overview Stats -->
+            <div class="card overview-card">
+                <h3>Today's Overview</h3>
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <div class="overview-icon">👥</div>
+                        <div class="overview-info">
+                            <span class="overview-value" id="uniqueStudents">0</span>
+                            <span class="overview-label">Unique Students</span>
+                        </div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-icon">🍽️</div>
+                        <div class="overview-info">
+                            <span class="overview-value" id="totalMeals">0</span>
+                            <span class="overview-label">Total Meals</span>
+                        </div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-icon">⭐</div>
+                        <div class="overview-info">
+                            <span class="overview-value" id="avgRating">0.0</span>
+                            <span class="overview-label">Average Rating</span>
+                        </div>
+                    </div>
+                    <div class="overview-item">
+                        <div class="overview-icon">📝</div>
+                        <div class="overview-info">
+                            <span class="overview-value" id="totalReviews">0</span>
+                            <span class="overview-label">Total Reviews</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews/Complaints Card -->
+            <div class="card feedback-card">
+                <div class="feedback-header">
+                    <h3>Reviews/Complaints</h3>
+                    <div class="feedback-tabs">
+                        <button class="tab-btn active" onclick="switchTab('reviews')">Reviews</button>
+                        <button class="tab-btn" onclick="switchTab('complaints')">Complaints</button>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div id="reviewsTab" class="feedback-content">
+                    <div class="filter-section">
+                        <select id="reviewMealFilter" onchange="filterReviews()">
+                            <option value="all">All Meals</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                        </select>
+                        <select id="reviewRatingFilter" onchange="filterReviews()">
+                            <option value="all">All Ratings</option>
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                    <div id="reviewsList" class="feedback-list">
+                        <p class="no-data">No reviews yet</p>
+                    </div>
+                </div>
+
+                <!-- Complaints Tab -->
+                <div id="complaintsTab" class="feedback-content" style="display: none;">
+                    <div class="filter-section">
+                        <select id="complaintStatusFilter" onchange="filterComplaints()">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                        <select id="complaintMealFilter" onchange="filterComplaints()">
+                            <option value="all">All Meals</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                        </select>
+                    </div>
+                    <div id="complaintsList" class="feedback-list">
+                        <p class="no-data">No complaints yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hostel Breakdown -->
+            <div class="card hostel-card">
+                <h3>Hostel-wise Breakdown</h3>
+                <div id="hostelBreakdown" class="hostel-grid">
+                    <p class="no-data">Loading hostel data...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Complaint Detail Modal -->
+    <div id="complaintModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Complaint Details</h2>
+            <div id="complaintDetails"></div>
+            <div class="modal-actions">
+                <button class="action-btn resolve-btn" onclick="resolveComplaint()">Mark as Resolved</button>
+                <button class="action-btn close-btn" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

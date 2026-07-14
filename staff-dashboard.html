@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Staff Dashboard - MessPlanner</title>
+    <link rel="stylesheet" href="staff-dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <img src="logo.png" alt="MessPlanner Logo" class="header-logo">
+                <div class="header-text">
+                    <h1>Student Mess Planner</h1>
+                    <p>Plan your meals, manage your mess</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- User Info Card -->
+            <div class="card user-info-card">
+                <h2>Mess Staff Dashboard</h2>
+                <div class="info-row">
+                    <span class="info-label">User ID</span>
+                    <span class="info-value" id="userId">Loading...</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Date</span>
+                    <span class="info-value" id="currentDate">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Today's Menu Card -->
+            <div class="card menu-card">
+                <h3>Today's Menu</h3>
+                <p class="menu-subtitle">Update the daily menu for students</p>
+
+                <div class="menu-grid">
+                    <!-- Breakfast -->
+                    <div class="menu-column">
+                        <h4>Breakfast</h4>
+                        <textarea 
+                            id="breakfastMenu" 
+                            rows="8" 
+                            placeholder="Enter breakfast menu items..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Lunch -->
+                    <div class="menu-column">
+                        <h4>Lunch</h4>
+                        <textarea 
+                            id="lunchMenu" 
+                            rows="8" 
+                            placeholder="Enter lunch menu items..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Dinner -->
+                    <div class="menu-column">
+                        <h4>Dinner</h4>
+                        <textarea 
+                            id="dinnerMenu" 
+                            rows="8" 
+                            placeholder="Enter dinner menu items..."
+                        ></textarea>
+                    </div>
+                </div>
+
+                <button class="update-btn" onclick="updateMenu()">Update Menu</button>
+            </div>
+
+            <!-- Total Students Eating Card -->
+            <div class="card students-card">
+                <h3>Total Students Eating</h3>
+                <div class="students-count-container">
+                    <div class="count-item">
+                        <span class="count-label">Breakfast</span>
+                        <span class="count-number" id="breakfastCount">0</span>
+                    </div>
+                    <div class="count-item">
+                        <span class="count-label">Lunch</span>
+                        <span class="count-number" id="lunchCount">0</span>
+                    </div>
+                    <div class="count-item">
+                        <span class="count-label">Dinner</span>
+                        <span class="count-number" id="dinnerCount">0</span>
+                    </div>
+                </div>
+                <p class="last-updated">Last Updated at <span id="lastUpdated">--:--</span></p>
+                <button class="refresh-btn" onclick="refreshCounts()">Refresh Counts</button>
+            </div>
+
+            <!-- Quick Stats Card -->
+            <div class="card stats-card">
+                <h3>Today's Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalStudents">0</span>
+                            <span class="stat-label">Total Students</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">🍽️</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="totalMeals">0</span>
+                            <span class="stat-label">Total Meals</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="avgRating">0.0</span>
+                            <span class="stat-label">Avg Rating</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="reviewCount">0</span>
+                            <span class="stat-label">Reviews Today</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Reviews Card -->
+            <div class="card reviews-card">
+                <h3>Recent Reviews</h3>
+                <div id="reviewsList" class="reviews-list">
+                    <p class="no-data">No reviews yet</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="staff-dashboard.js"></script>
+</body>
+</html>
